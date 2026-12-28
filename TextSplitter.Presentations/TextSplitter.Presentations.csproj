@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>TextSplitter</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <VegasDir Condition="'$(VegasDir)' == ''">D:\Program Files\VEGAS\VEGAS Pro 18.0</VegasDir>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="CorePrimitives">
+      <HintPath>$(VegasDir)\CorePrimitives.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ScriptPortal.Vegas">
+      <HintPath>$(VegasDir)\ScriptPortal.Vegas.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ScriptPortal.MediaSoftware.Skins">
+      <HintPath>$(VegasDir)\ScriptPortal.MediaSoftware.Skins.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ScriptPortal.MediaSoftware.TextGen.OFXInterop">
+      <HintPath>$(VegasDir)\ScriptPortal.MediaSoftware.TextGen.OFXInterop.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="ScriptPortal.MediaSoftware.TextGen.CoreGraphics">
+      <HintPath>$(VegasDir)\ScriptPortal.MediaSoftware.TextGen.CoreGraphics.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

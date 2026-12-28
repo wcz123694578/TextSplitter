@@ -1,0 +1,66 @@
+﻿<Window x:Class="TextSplitter.Presentations.SplitWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="文字分割" Width="460" Height="480" MinWidth="410" MinHeight="350"
+    WindowStartupLocation="CenterOwner" ShowInTaskbar="False" UseLayoutRounding="True"
+    Background="{DynamicResource Panel}" Foreground="{DynamicResource Ink}">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="MinWidth" Value="84"/>
+            <Setter Property="Padding" Value="16,7"/>
+            <Setter Property="Background" Value="{DynamicResource Face}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Label}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Box" BorderBrush="{DynamicResource Edge}" BorderThickness="1"
+                                Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Ink}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Box" Property="Opacity" Value=".7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="18">
+        <TextBlock DockPanel.Dock="Top" x:Name="Summary" Margin="0,0,0,14"/>
+        <StackPanel DockPanel.Dock="Bottom">
+            <CheckBox x:Name="Mute" Margin="0,14,0,18" Foreground="{DynamicResource Ink}"
+                      IsChecked="True" Content="静音原事件"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="取消" IsCancel="True" Margin="0,0,5,0"/>
+                <Button Content="分割" Click="Confirm" IsDefault="True"/>
+            </StackPanel>
+        </StackPanel>
+        <Grid DockPanel.Dock="Top" Margin="12,0,28,7">
+            <TextBlock Text="文字"/>
+            <TextBlock Text="X (px)" HorizontalAlignment="Right" Margin="0,0,104,0"/>
+            <TextBlock Text="Y (px)" HorizontalAlignment="Right"/>
+        </Grid>
+        <Border BorderBrush="{DynamicResource Edge}" BorderThickness="1" Background="{DynamicResource Paper}">
+            <ScrollViewer VerticalScrollBarVisibility="Visible">
+                <ItemsControl x:Name="Rows">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Edge}" Padding="12,6">
+                                <Grid>
+                                    <TextBlock Text="{Binding Text}" FontSize="15"/>
+                                    <TextBlock Text="{Binding X, StringFormat=F2}" HorizontalAlignment="Right" Margin="0,0,104,0"/>
+                                    <TextBlock Text="{Binding Y, StringFormat=F2}" HorizontalAlignment="Right"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+    </DockPanel>
+</Window>

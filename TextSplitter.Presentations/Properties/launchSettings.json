@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "VEGAS Pro 18": {
+      "commandName": "Executable",
+      "executablePath": "$(VegasDir)\\vegas180.exe",
+      "workingDirectory": "$(VegasDir)"
+    }
+  }
+}
